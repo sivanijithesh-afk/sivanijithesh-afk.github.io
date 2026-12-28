@@ -1,94 +1,86 @@
 const PROJECT_DETAILS = {
     foodie: {
         title: "Foodie Express",
-        category: "Full-Stack Web App • 2026",
+        category: "FULL-STACK WEB APPLICATION · 2026",
         image: "assets/foodie-express.jpg",
         summary:
-            "A complete full-stack food ordering web application built with Flask, Jinja2, and dual MySQL/SQLite persistence. Deployed live on Render with automatic schema initialization and Gunicorn WSGI serving.",
+            "A complete full-stack food ordering web application built with Python, Flask, Jinja2, and dual MySQL/SQLite persistence. Deployed live on Render with automatic schema initialization and Gunicorn WSGI serving.",
         highlights: [
             "Menu search, category filters, Veg-only toggle, and REST API (/api/menu).",
-            "AJAX add-to-cart with live header badge, free delivery threshold, and toast alerts.",
-            "UPI QR code & Cash on Delivery checkout with PRG confirmation receipt.",
+            "AJAX add-to-cart with live header count, free delivery threshold, and toast alerts.",
+            "UPI QR code & Cash on Delivery checkout with PRG order confirmation receipt.",
             "Live 4-stage order tracking with 15-second auto-refresh via /api/order_status.",
             "Password-protected Admin Dashboard to manage orders, verify UPI payments, and edit menu items.",
-            "Graceful SQLite fallback when MySQL credentials aren't configured or reachable."
+            "Automatic SQLite fallback when MySQL credentials are unavailable."
         ],
-        tags: ["Python", "Flask", "MySQL", "SQLite", "HTML/CSS/JS", "Gunicorn", "Render"],
+        stack: "Python · Flask · MySQL · SQLite · HTML/CSS/JS · Gunicorn · Render",
         links: [
-            { label: "Live Demo ↗", href: "https://foodie-express-aj2n.onrender.com", primary: true },
-            { label: "GitHub Repo", href: "https://github.com/sivanijithesh-afk/foodie-express", primary: false }
+            { label: "LIVE DEMO ↗", href: "https://foodie-express-aj2n.onrender.com", primary: true },
+            { label: "GITHUB REPO", href: "https://github.com/sivanijithesh-afk/foodie-express", primary: false }
         ]
     },
     eventify: {
         title: "Eventify Celebrations",
-        category: "Web Design & Branding • 2026",
+        category: "WEB DESIGN & BRANDING · 2026",
         image: "assets/eventify.jpg",
         summary:
-            "A professional celebrations and event planning web showcase designed around cohesive brand imagery, warm visual styling, and clear customer touchpoints.",
+            "A polished celebrations and event planning showcase website designed with cohesive visual identity, custom logo artwork, and clear customer-facing service sections.",
         highlights: [
-            "Custom Eventify brand logo and event photography curation.",
-            "Clear page hierarchy presenting celebration themes and service offerings.",
-            "Published and accessible publicly via Google Sites."
+            "Cohesive luxury gold-and-cream Eventify brand identity and logo.",
+            "Curated celebration photography showcasing birthday and gala setups.",
+            "Published publicly on Google Sites for easy sharing."
         ],
-        tags: ["Google Sites", "Brand Identity", "Visual Design", "Content Structuring"],
+        stack: "Google Sites · Brand Identity · Visual Design",
         links: [
-            { label: "Visit Live Site ↗", href: "https://sites.google.com/view/eventify-celebrations/home", primary: true }
+            { label: "VISIT LIVE SITE ↗", href: "https://sites.google.com/view/eventify-celebrations/home", primary: true }
         ]
     },
     kerala: {
         title: "Explore Kerala",
-        category: "Frontend Development • 2026",
+        category: "FRONTEND DEVELOPMENT · 2026",
         image: "assets/explore-kerala.jpg",
         summary:
-            "A multi-page static travel guide highlighting eight popular destinations across Kerala, complete with structured destination pages and local photo galleries.",
+            "A multi-page static tourism guide covering eight destinations across Kerala, complete with structured destination pages and locally organized photo galleries.",
         highlights: [
-            "Dedicated destination pages for Munnar, Alleppey, Kochi, Wayanad, Varkala, Thekkady, Kumarakom, and Athirappilly.",
-            "Consistent shared CSS stylesheet and responsive multi-card gallery layout.",
-            "Fast-loading static HTML with locally organized destination image assets."
+            "Dedicated pages for Munnar, Alleppey, Kochi, Wayanad, Varkala, Thekkady, Kumarakom, and Athirappilly.",
+            "Shared CSS design system and responsive destination cards.",
+            "Published as an open-source repository on GitHub."
         ],
-        tags: ["HTML5", "CSS3", "Responsive Design", "Multi-Page Navigation"],
-        links: []
+        stack: "HTML5 · CSS3 · Responsive Design · Multi-Page Navigation",
+        links: [
+            { label: "VIEW ON GITHUB ↗", href: "https://github.com/sivanijithesh-afk/explore-kerala", primary: true }
+        ]
     }
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-    const root = document.documentElement;
-    const themeToggle = document.getElementById("themeToggle");
-    const menuToggle = document.getElementById("menuToggle");
-    const siteNav = document.getElementById("siteNav");
-    const toast = document.getElementById("toast");
-
-    // Theme persistence
-    const savedTheme = localStorage.getItem("sj-theme");
-    if (savedTheme === "dark" || savedTheme === "light") {
-        root.setAttribute("data-theme", savedTheme);
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        root.setAttribute("data-theme", "dark");
+    // Auto-update footer year
+    const yearEl = document.getElementById("current-year");
+    if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
     }
 
-    if (themeToggle) {
-        themeToggle.addEventListener("click", () => {
-            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-            root.setAttribute("data-theme", next);
-            localStorage.setItem("sj-theme", next);
-        });
-    }
-
-    // Mobile navigation
-    if (menuToggle && siteNav) {
+    // Mobile navigation menu
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinksList = document.querySelector(".nav-links");
+    if (menuToggle && navLinksList) {
         menuToggle.addEventListener("click", () => {
-            const open = siteNav.classList.toggle("open");
-            menuToggle.setAttribute("aria-expanded", String(open));
+            const isOpen = navLinksList.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.textContent = isOpen ? "×" : "☰";
         });
-        siteNav.querySelectorAll("a").forEach((link) => {
+
+        navLinksList.querySelectorAll("a").forEach((link) => {
             link.addEventListener("click", () => {
-                siteNav.classList.remove("open");
+                navLinksList.classList.remove("open");
+                menuToggle.textContent = "☰";
                 menuToggle.setAttribute("aria-expanded", "false");
             });
         });
     }
 
-    // Toast helper
+    // Toast feedback
+    const toast = document.getElementById("toast");
     let toastTimer;
     function showToast(message) {
         if (!toast) return;
@@ -98,13 +90,13 @@ document.addEventListener("DOMContentLoaded", () => {
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    // Copy email buttons
+    // Copy email button
     document.querySelectorAll("[data-copy-email]").forEach((btn) => {
         btn.addEventListener("click", async () => {
             const email = btn.getAttribute("data-copy-email");
             try {
                 await navigator.clipboard.writeText(email);
-                showToast(`Copied ${email}`);
+                showToast("COPIED: " + email);
             } catch {
                 showToast(email);
             }
@@ -143,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.style.overflow = "";
     }
 
-    document.querySelectorAll(".project-detail-btn").forEach((btn) => {
+    document.querySelectorAll(".detail-link").forEach((btn) => {
         btn.addEventListener("click", () => {
             const data = PROJECT_DETAILS[btn.dataset.project];
             if (!data || !modal) return;
@@ -155,18 +147,13 @@ document.addEventListener("DOMContentLoaded", () => {
             modalSummary.textContent = data.summary;
 
             modalHighlights.innerHTML = "";
-            data.highlights.forEach((item) => {
+            data.highlights.forEach((h) => {
                 const li = document.createElement("li");
-                li.textContent = item;
+                li.textContent = h;
                 modalHighlights.appendChild(li);
             });
 
-            modalTags.innerHTML = "";
-            data.tags.forEach((tag) => {
-                const span = document.createElement("span");
-                span.textContent = tag;
-                modalTags.appendChild(span);
-            });
+            modalTags.textContent = data.stack;
 
             modalLinks.innerHTML = "";
             data.links.forEach((l) => {
@@ -174,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 a.href = l.href;
                 a.target = "_blank";
                 a.rel = "noopener noreferrer";
-                a.className = l.primary ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+                a.className = l.primary ? "primary-btn small" : "outline-btn small";
                 a.textContent = l.label;
                 modalLinks.appendChild(a);
             });
@@ -194,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.key === "Escape" && modal && !modal.hidden) closeModal();
     });
 
-    // Contact form (safe mailto compose)
+    // Contact form (mailto compose)
     const contactForm = document.getElementById("contactForm");
     if (contactForm) {
         contactForm.addEventListener("submit", (e) => {
@@ -204,27 +191,27 @@ document.addEventListener("DOMContentLoaded", () => {
             const message = document.getElementById("senderMessage").value.trim();
 
             if (!name || !email || !message) {
-                showToast("Please complete all fields.");
+                showToast("PLEASE COMPLETE ALL FIELDS");
                 return;
             }
 
             const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
             const body = encodeURIComponent(`Hi Shivani,\n\n${message}\n\nBest,\n${name} (${email})`);
             window.location.href = `mailto:sivanijithesh@gmail.com?subject=${subject}&body=${body}`;
-            showToast("Opening your email client...");
+            showToast("OPENING EMAIL APP...");
             contactForm.reset();
         });
     }
 
-    // Active nav scroll spy
+    // Active navigation scroll spy
     const sections = document.querySelectorAll("main section[id]");
-    const navLinks = document.querySelectorAll(".site-nav .nav-link");
+    const navItems = document.querySelectorAll(".nav-links a");
     const spyObserver = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     const id = entry.target.getAttribute("id");
-                    navLinks.forEach((a) => {
+                    navItems.forEach((a) => {
                         a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
                     });
                 }
@@ -246,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
             },
-            { threshold: 0.12 }
+            { threshold: 0.1 }
         );
         reveals.forEach((el) => revealObserver.observe(el));
     } else {
