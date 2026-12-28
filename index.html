@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shivani Jithesh — Web Developer & Data Portfolio</title>
+    <meta name="description" content="Personal portfolio of Shivani Jithesh, a 4th-year student building full-stack web applications and data projects with Python, Flask, SQL, and modern frontend technologies.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+    <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Shivani Jithesh Home">
+            SJ<span class="accent-dot">.</span>
+        </a>
+
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+            <a href="#about" class="nav-link">About</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+                <span class="theme-icon" id="themeIcon">◐</span>
+            </button>
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <p class="eyebrow">
+                    <span class="status-dot"></span>
+                    Portfolio • 4th-Year Student
+                </p>
+                <h1>
+                    Shivani <em>Jithesh</em>
+                </h1>
+                <p class="hero-lead">
+                    I design and build clean, full-stack web applications and data-driven projects — from responsive interfaces to deployed Python, Flask, and SQL backends.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">View Selected Work</a>
+                    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+                </div>
+                <div class="hero-links">
+                    <a href="https://github.com/sivanijithesh-afk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <span class="sep">•</span>
+                    <button type="button" class="text-btn" data-copy-email="sivanijithesh@gmail.com">sivanijithesh@gmail.com</button>
+                </div>
+            </div>
+
+            <aside class="hero-card reveal">
+                <div class="monogram-wrap">
+                    <div class="monogram">SJ</div>
+                    <div>
+                        <p class="card-label">Current Focus</p>
+                        <p class="card-title">Full-Stack Web &amp; Data Wrangling</p>
+                    </div>
+                </div>
+                <div class="snapshot-list">
+                    <div class="snapshot-item">
+                        <span class="snapshot-key">Live App</span>
+                        <a href="https://foodie-express-aj2n.onrender.com" target="_blank" rel="noopener noreferrer" class="snapshot-val link">Foodie Express ↗</a>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="snapshot-key">Core Stack</span>
+                        <span class="snapshot-val">Python • Flask • SQL • JS</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="snapshot-key">Deployment</span>
+                        <span class="snapshot-val">GitHub • Render • Google Sites</span>
+                    </div>
+                    <div class="snapshot-item">
+                        <span class="snapshot-key">Status</span>
+                        <span class="snapshot-val avail">Open to Internships &amp; Roles</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+        <div class="container about-grid">
+            <div class="section-meta reveal">
+                <span class="section-index">01</span>
+                <p class="eyebrow">About</p>
+                <h2>Turning ideas into working software.</h2>
+            </div>
+
+            <div class="about-body reveal">
+                <p class="large-p">
+                    I'm a <strong>4th-year undergraduate student</strong> passionate about building practical, user-friendly web applications and working cleanly with data.
+                </p>
+                <p>
+                    My coursework and personal builds focus on taking projects all the way from concept and database design to a polished UI and live public deployment — like <strong>Foodie Express</strong>, a full-stack Flask food ordering platform deployed on Render with both MySQL and SQLite support.
+                </p>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <span class="card-label">Education</span>
+                        <strong>Final Year Undergraduate (4th Year)</strong>
+                        <p class="muted">Add your degree &amp; college name in <code>index.html</code></p>
+                    </div>
+                    <div class="info-card">
+                        <span class="card-label">Interests</span>
+                        <strong>Full-Stack Development &amp; Data Wrangling</strong>
+                        <p class="muted">Python APIs, relational databases, responsive web design</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section alt-surface" id="projects">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-index">02</span>
+                    <p class="eyebrow">Selected Work</p>
+                    <h2>Featured Projects</h2>
+                </div>
+                <div class="filter-bar" role="tablist" aria-label="Filter projects">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                    <button type="button" class="filter-btn" data-filter="design">Web Design</button>
+                    <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+                </div>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1: Foodie Express -->
+                <article class="project-card featured reveal" data-category="fullstack">
+                    <div class="project-media">
+                        <img src="assets/foodie-express.jpg" alt="Foodie Express full-stack food ordering web app preview" loading="lazy">
+                        <span class="project-badge">Featured • Live</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span>Full-Stack Web App</span>
+                            <span>2026</span>
+                        </div>
+                        <h3>Foodie Express</h3>
+                        <p>
+                            End-to-end online food ordering platform featuring menu filtering, AJAX shopping cart, UPI &amp; COD checkout, live order status tracking, and a protected restaurant admin dashboard.
+                        </p>
+                        <div class="tag-row">
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>MySQL</span>
+                            <span>SQLite</span>
+                            <span>Gunicorn</span>
+                            <span>Render</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://foodie-express-aj2n.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo ↗</a>
+                            <a href="https://github.com/sivanijithesh-afk/foodie-express" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Source Code</a>
+                            <button type="button" class="text-btn project-detail-btn" data-project="foodie">Details →</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Eventify Celebrations -->
+                <article class="project-card reveal" data-category="design">
+                    <div class="project-media">
+                        <img src="assets/eventify.jpg" alt="Eventify Celebrations event planning website preview" loading="lazy">
+                        <span class="project-badge subtle">Published</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span>Web Design &amp; Branding</span>
+                            <span>2026</span>
+                        </div>
+                        <h3>Eventify Celebrations</h3>
+                        <p>
+                            Event planning and celebrations showcase website built with cohesive visual branding, custom logo design, event photography galleries, and customer-facing service sections.
+                        </p>
+                        <div class="tag-row">
+                            <span>Google Sites</span>
+                            <span>Brand Identity</span>
+                            <span>UI Layout</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="https://sites.google.com/view/eventify-celebrations/home" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Site ↗</a>
+                            <button type="button" class="text-btn project-detail-btn" data-project="eventify">Details →</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Explore Kerala -->
+                <article class="project-card reveal" data-category="frontend">
+                    <div class="project-media">
+                        <img src="assets/explore-kerala.jpg" alt="Explore Kerala multi-page travel guide preview" loading="lazy">
+                        <span class="project-badge subtle">Static Web</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-meta">
+                            <span>Frontend Development</span>
+                            <span>2026</span>
+                        </div>
+                        <h3>Explore Kerala</h3>
+                        <p>
+                            Multi-page regional tourism guide covering eight destinations across Kerala with dedicated location pages, curated photo galleries, and a responsive custom stylesheet.
+                        </p>
+                        <div class="tag-row">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>Responsive UI</span>
+                        </div>
+                        <div class="project-actions">
+                            <button type="button" class="btn btn-outline btn-sm project-detail-btn" data-project="kerala">View Case Study →</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-head reveal">
+                <div>
+                    <span class="section-index">03</span>
+                    <p class="eyebrow">Capabilities</p>
+                    <h2>Skills &amp; Toolkit</h2>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-group reveal">
+                    <h3>Languages &amp; Core Web</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group reveal">
+                    <h3>Backend &amp; Frameworks</h3>
+                    <ul>
+                        <li>Flask</li>
+                        <li>Jinja2 Templates</li>
+                        <li>REST APIs</li>
+                        <li>Gunicorn</li>
+                        <li>Session Auth</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group reveal">
+                    <h3>Databases &amp; Data</h3>
+                    <ul>
+                        <li>MySQL</li>
+                        <li>SQLite</li>
+                        <li>Schema Design</li>
+                        <li>Data Wrangling</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group reveal">
+                    <h3>Tools &amp; Deployment</h3>
+                    <ul>
+                        <li>Git</li>
+                        <li>GitHub</li>
+                        <li>Render</li>
+                        <li>Google Sites</li>
+                        <li>VS Code</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section alt-surface" id="contact">
+        <div class="container contact-grid">
+            <div class="contact-info reveal">
+                <span class="section-index">04</span>
+                <p class="eyebrow">Contact</p>
+                <h2>Let's build something useful together.</h2>
+                <p>
+                    Whether you want to collaborate on a project, discuss an internship or graduate opportunity, or just say hello — feel free to reach out.
+                </p>
+
+                <div class="contact-cards">
+                    <div class="contact-card">
+                        <span class="card-label">Email</span>
+                        <div class="contact-row">
+                            <a href="mailto:sivanijithesh@gmail.com">sivanijithesh@gmail.com</a>
+                            <button type="button" class="btn btn-outline btn-xs" data-copy-email="sivanijithesh@gmail.com">Copy</button>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <span class="card-label">GitHub</span>
+                        <div class="contact-row">
+                            <a href="https://github.com/sivanijithesh-afk" target="_blank" rel="noopener noreferrer">github.com/sivanijithesh-afk</a>
+                            <a href="https://github.com/sivanijithesh-afk" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-xs">Open ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form reveal" id="contactForm" novalidate>
+                <h3>Send a Message</h3>
+                <p class="muted form-note">Opens your email app with this message pre-filled so nothing gets lost.</p>
+
+                <label for="senderName">
+                    Your Name
+                    <input type="text" id="senderName" name="name" required placeholder="Jane Doe">
+                </label>
+
+                <label for="senderEmail">
+                    Email Address
+                    <input type="email" id="senderEmail" name="email" required placeholder="you@example.com">
+                </label>
+
+                <label for="senderMessage">
+                    Message
+                    <textarea id="senderMessage" name="message" rows="4" required placeholder="Tell me about your project or opportunity..."></textarea>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-full">Compose Email →</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 <strong>Shivani Jithesh</strong>. Built with HTML, CSS &amp; JavaScript.</p>
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#top">Back to top ↑</a>
+        </div>
+    </div>
+</footer>
+
+<!-- Project Detail Modal -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+        <img src="" alt="" id="modalImage" class="modal-img">
+        <div class="modal-content">
+            <p class="eyebrow" id="modalCategory"></p>
+            <h2 id="modalTitle"></h2>
+            <p id="modalSummary"></p>
+            <h4>Key Highlights</h4>
+            <ul id="modalHighlights"></ul>
+            <div class="tag-row" id="modalTags"></div>
+            <div class="project-actions modal-actions" id="modalLinks"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
